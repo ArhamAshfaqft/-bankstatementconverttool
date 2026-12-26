@@ -10,7 +10,7 @@ export default function PrivacyPage() {
       <SeoHead 
         title="Privacy Policy | StatementToCSV"
         description="Learn how we protect your financial data with 100% local browser processing."
-        canonical={`https://${domain}/privacy`}
+        canonical={`https://www.${domain}/privacy`}
       />
       
       <div className="container" style={{ maxWidth: '800px', padding: '80px 20px' }}>

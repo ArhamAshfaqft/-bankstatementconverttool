@@ -1,3 +1,4 @@
+import { sampleTransactions } from '../src/data/sampleTransactions.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -69,4 +70,16 @@ test('running balance audit catches mismatches after the header row', async () =
   assert.equal(result.mathAudit.checked, true);
   assert.equal(result.mathAudit.passed, false);
   assert.equal(result.mathAudit.failedRows.length, 1);
+});
+
+test('the editable example matches the CSV template and exports numeric Excel amounts', async () => {
+  const csv = await generateFileBlob(sampleTransactions, 'csv');
+  const template = fs.readFileSync('public/assets/bank-statement-csv-template.csv', 'utf8');
+  const normalize = value => value.trim().replaceAll('\r\n', '\n');
+  assert.equal(normalize(await csv.text()), normalize(template));
+  const workbook = await generateFileBlob(sampleTransactions, 'excel');
+  const zip = await JSZip.loadAsync(await workbook.arrayBuffer());
+  const sheet = await zip.file('xl/worksheets/sheet1.xml').async('string');
+  assert.ok(sheet.includes('<c r="C2"><v>24.50</v></c>'));
+  assert.ok(sheet.includes('<c r="E3"><v>1225.50</v></c>'));
 });

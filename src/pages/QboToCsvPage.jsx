@@ -63,7 +63,7 @@ export default function QboToCsvPage() {
       <SeoHead 
         title="QBO to CSV Converter - Open QuickBooks Files in Excel Free"
         description="Convert QuickBooks Web Connect (.QBO) and OFX files to clean CSV or Excel tables locally in your browser. No upload, no account, no cloud processing."
-        canonical="https://bankstatementconverttool.com/qbo-to-csv-converter"
+        canonical="https://www.bankstatementconverttool.com/qbo-to-csv-converter"
         jsonLd={[softwareSchema, faqSchema]}
       />
       

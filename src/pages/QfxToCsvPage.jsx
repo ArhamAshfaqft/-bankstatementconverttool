@@ -63,7 +63,7 @@ export default function QfxToCsvPage() {
       <SeoHead 
         title="QFX to CSV Converter - Open Quicken Files in Excel Free"
         description="Convert Quicken Web Connect (.QFX) and OFX files to CSV or Excel locally in your browser. Private, instant, and no Quicken install required."
-        canonical="https://bankstatementconverttool.com/qfx-to-csv-converter"
+        canonical="https://www.bankstatementconverttool.com/qfx-to-csv-converter"
         jsonLd={[softwareSchema, faqSchema]}
       />
       

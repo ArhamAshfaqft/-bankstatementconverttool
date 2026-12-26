@@ -53,7 +53,7 @@ export default function OfxPage() {
       <SeoHead 
         title="PDF to OFX Converter | Bank Statement Transactions"
         description="Extract transactions from a text-based PDF and export OFX locally. Review rows and supply bank/account identifiers; import compatibility varies by software."
-        canonical="https://bankstatementconverttool.com/ofx-converter"
+        canonical="https://www.bankstatementconverttool.com/ofx-converter"
         jsonLd={[softwareSchema, faqSchema]}
       />
       
@@ -70,7 +70,7 @@ export default function OfxPage() {
 
       <section className="layout-tool-container">
         <div className="container">
-          <ConverterTool /> 
+          <ConverterTool defaultFormat="ofx" />
         </div>
       </section>
 

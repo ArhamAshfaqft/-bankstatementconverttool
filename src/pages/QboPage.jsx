@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { BookOpen, CheckCircle, Lock, MonitorSmartphone, ShieldCheck, ArrowRight, FileText, FileSpreadsheet } from 'lucide-react';
+import { BookOpen, ArrowRight, FileText, FileSpreadsheet } from 'lucide-react';
 import ConverterTool from '../components/ConverterTool';
 import SeoHead from '../components/SeoHead';
 
@@ -43,7 +43,7 @@ export default function QboPage() {
         "name": "Is my QuickBooks statement data uploaded to online databases?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "No, all conversion and parsing execute locally inside your browser's memory using HTML5 and JavaScript. Your financial files never touch any external servers, satisfying strict client privacy requirements."
+          "text": "No, all conversion and parsing execute locally inside your browser's memory using HTML5 and JavaScript. The converter processes your file on your device."
         }
       }
     ]
@@ -52,9 +52,9 @@ export default function QboPage() {
   return (
     <>
       <SeoHead 
-        title="PDF to QBO Converter - Convert Bank Statement to QuickBooks Free"
-        description="Convert your PDF bank statements into QuickBooks Web Connect (.QBO) files locally. Free online converter to bypass CSV mapping errors offline in your browser."
-        canonical="https://bankstatementconverttool.com/quickbooks-qbo-converter"
+        title="Free PDF to QBO Converter | Bank Statements for QuickBooks"
+        description="Convert a text-based bank statement PDF to QBO for QuickBooks. Review dates, amounts and account details before exporting a Web Connect file in your browser."
+        canonical="https://www.bankstatementconverttool.com/quickbooks-qbo-converter"
         jsonLd={[schema, faqSchema]}
       />
       
@@ -139,145 +139,21 @@ export default function QboPage() {
             </Link>
           </div>
 
-          <ConverterTool /> 
+          <ConverterTool defaultFormat="qbo" />
         </div>
       </section>
 
-      {/* WHY QBO IS BETTER */}
       <section className="section section-alt">
-        <div className="container">
-          <div className="section-header" style={{ textAlign: 'center', marginBottom: '4rem', maxWidth: '700px', margin: '0 auto' }}>
-            <span className="section-label">Why using QBO is superior</span>
-            <h2>Bypass QuickBooks Import Errors</h2>
-            <p>Importing raw CSVs into QuickBooks often results in reversed signs, missed dates, and broken column mapping. Native .QBO files work instantly.</p>
-          </div>
-
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '2rem', maxWidth: '1000px', margin: '0 auto' }}>
-            <div style={{ background: '#ffffff', padding: '2rem', borderRadius: '16px', border: '1px solid #e2e8f0', boxShadow: '0 4px 6px -1px rgb(0 0 0 / 0.1)' }}>
-              <CheckCircle size={32} color="#10b981" style={{ marginBottom: '1rem' }} />
-              <h3 style={{ fontSize: '1.25rem', marginBottom: '0.5rem' }}>Auto-Mapped Columns</h3>
-              <p style={{ color: '#475569', lineHeight: '1.6' }}>QBO files have strict structures, meaning QuickBooks inherently knows which data is the date, description, and amount. No manual mapping required.</p>
-            </div>
-            <div style={{ background: '#ffffff', padding: '2rem', borderRadius: '16px', border: '1px solid #e2e8f0', boxShadow: '0 4px 6px -1px rgb(0 0 0 / 0.1)' }}>
-              <ShieldCheck size={32} color="#10b981" style={{ marginBottom: '1rem' }} />
-              <h3 style={{ fontSize: '1.25rem', marginBottom: '0.5rem' }}>Zero-Upload Privacy</h3>
-              <p style={{ color: '#475569', lineHeight: '1.6' }}>Like all our tools, the QBO generation happens 100% locally in your browser. Your clients' sensitive financial data is never intercepted or uploaded.</p>
-            </div>
-            <div style={{ background: '#ffffff', padding: '2rem', borderRadius: '16px', border: '1px solid #e2e8f0', boxShadow: '0 4px 6px -1px rgb(0 0 0 / 0.1)' }}>
-              <Lock size={32} color="#10b981" style={{ marginBottom: '1rem' }} />
-              <h3 style={{ fontSize: '1.25rem', marginBottom: '0.5rem' }}>Bank Agnostic</h3>
-              <p style={{ color: '#475569', lineHeight: '1.6' }}>We generate a universal Intuit QBO wrap around your statement data, meaning you can import transactions from small community credit unions just like major banks.</p>
-            </div>
-          </div>
-
-          {/* STEP BY STEP WORKFLOW */}
-          <div style={{ marginTop: '5rem', marginBottom: '5rem' }}>
-            <h2 style={{ textAlign: 'center', marginBottom: '3rem' }}>How to Convert PDF to QBO in 4 Steps</h2>
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '2rem' }}>
-              <div style={{ position: 'relative', background: '#ffffff', padding: '2.5rem 1.5rem 2rem', borderRadius: '16px', border: '1px solid #e2e8f0', boxShadow: '0 4px 6px -1px rgb(0 0 0 / 0.05)' }}>
-                <div style={{ position: 'absolute', top: '-20px', left: '20px', width: '40px', height: '40px', borderRadius: '50%', background: '#10b981', color: '#ffffff', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 'bold', fontSize: '1.1rem', boxShadow: '0 4px 10px rgba(16,185,129,0.3)' }}>1</div>
-                <h3 style={{ fontSize: '1.1rem', marginTop: '0.5rem', marginBottom: '0.5rem' }}>Upload Statement</h3>
-                <p style={{ color: '#64748b', fontSize: '0.9rem', lineHeight: '1.5', margin: 0 }}>Drag and drop your PDF bank statement into our converter zone above.</p>
-              </div>
-              <div style={{ position: 'relative', background: '#ffffff', padding: '2.5rem 1.5rem 2rem', borderRadius: '16px', border: '1px solid #e2e8f0', boxShadow: '0 4px 6px -1px rgb(0 0 0 / 0.05)' }}>
-                <div style={{ position: 'absolute', top: '-20px', left: '20px', width: '40px', height: '40px', borderRadius: '50%', background: '#10b981', color: '#ffffff', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 'bold', fontSize: '1.1rem', boxShadow: '0 4px 10px rgba(16,185,129,0.3)' }}>2</div>
-                <h3 style={{ fontSize: '1.1rem', marginTop: '0.5rem', marginBottom: '0.5rem' }}>Verify & Edit</h3>
-                <p style={{ color: '#64748b', fontSize: '0.9rem', lineHeight: '1.5', margin: 0 }}>Inspect transactions in the preview grid. Edit cells or exclude specific rows as needed.</p>
-              </div>
-              <div style={{ position: 'relative', background: '#ffffff', padding: '2.5rem 1.5rem 2rem', borderRadius: '16px', border: '1px solid #e2e8f0', boxShadow: '0 4px 6px -1px rgb(0 0 0 / 0.05)' }}>
-                <div style={{ position: 'absolute', top: '-20px', left: '20px', width: '40px', height: '40px', borderRadius: '50%', background: '#10b981', color: '#ffffff', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 'bold', fontSize: '1.1rem', boxShadow: '0 4px 10px rgba(16,185,129,0.3)' }}>3</div>
-                <h3 style={{ fontSize: '1.1rem', marginTop: '0.5rem', marginBottom: '0.5rem' }}>Export QBO</h3>
-                <p style={{ color: '#64748b', fontSize: '0.9rem', lineHeight: '1.5', margin: 0 }}>Select QuickBooks (.QBO) format and click Export. The file is created instantly offline.</p>
-              </div>
-              <div style={{ position: 'relative', background: '#ffffff', padding: '2.5rem 1.5rem 2rem', borderRadius: '16px', border: '1px solid #e2e8f0', boxShadow: '0 4px 6px -1px rgb(0 0 0 / 0.05)' }}>
-                <div style={{ position: 'absolute', top: '-20px', left: '20px', width: '40px', height: '40px', borderRadius: '50%', background: '#10b981', color: '#ffffff', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 'bold', fontSize: '1.1rem', boxShadow: '0 4px 10px rgba(16,185,129,0.3)' }}>4</div>
-                <h3 style={{ fontSize: '1.1rem', marginTop: '0.5rem', marginBottom: '0.5rem' }}>Import into QB</h3>
-                <p style={{ color: '#64748b', fontSize: '0.9rem', lineHeight: '1.5', margin: 0 }}>In QuickBooks, go to Bank Feeds {"->"} Import Web Connect File and choose your new .qbo file.</p>
-              </div>
-            </div>
-          </div>
-
-          {/* VERSION COMPATIBILITY */}
-          <div style={{ marginTop: '5rem', marginBottom: '5rem', background: '#f8fafc', padding: '3rem 2rem', borderRadius: '24px', border: '1px solid #e2e8f0' }}>
-            <h2 style={{ textAlign: 'center', marginBottom: '1rem' }}>QuickBooks Compatibility Matrix</h2>
-            <p style={{ textAlign: 'center', color: '#64748b', maxWidth: '600px', margin: '0 auto 3rem', lineHeight: '1.6' }}>
-              Our generated Web Connect files use standard Intuit OFX definitions, ensuring seamless bank feed compatibility across all active QuickBooks editions.
-            </p>
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '1.5rem', maxWidth: '900px', margin: '0 auto' }}>
-              <div style={{ background: '#ffffff', padding: '1.25rem 1.5rem', borderRadius: '12px', border: '1px solid #e2e8f0', display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
-                <CheckCircle size={18} color="#10b981" />
-                <span style={{ fontWeight: '600', color: '#0f172a' }}>QuickBooks Online</span>
-              </div>
-              <div style={{ background: '#ffffff', padding: '1.25rem 1.5rem', borderRadius: '12px', border: '1px solid #e2e8f0', display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
-                <CheckCircle size={18} color="#10b981" />
-                <span style={{ fontWeight: '600', color: '#0f172a' }}>QuickBooks Desktop Pro</span>
-              </div>
-              <div style={{ background: '#ffffff', padding: '1.25rem 1.5rem', borderRadius: '12px', border: '1px solid #e2e8f0', display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
-                <CheckCircle size={18} color="#10b981" />
-                <span style={{ fontWeight: '600', color: '#0f172a' }}>QuickBooks Premier</span>
-              </div>
-              <div style={{ background: '#ffffff', padding: '1.25rem 1.5rem', borderRadius: '12px', border: '1px solid #e2e8f0', display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
-                <CheckCircle size={18} color="#10b981" />
-                <span style={{ fontWeight: '600', color: '#0f172a' }}>QuickBooks Enterprise</span>
-              </div>
-              <div style={{ background: '#ffffff', padding: '1.25rem 1.5rem', borderRadius: '12px', border: '1px solid #e2e8f0', display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
-                <CheckCircle size={18} color="#10b981" />
-                <span style={{ fontWeight: '600', color: '#0f172a' }}>QuickBooks Mac Edition</span>
-              </div>
-              <div style={{ background: '#ffffff', padding: '1.25rem 1.5rem', borderRadius: '12px', border: '1px solid #e2e8f0', display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
-                <CheckCircle size={18} color="#10b981" />
-                <span style={{ fontWeight: '600', color: '#0f172a' }}>QuickBooks Self-Employed</span>
-              </div>
-            </div>
-          </div>
-
-          {/* COMPARISON TABLE */}
-          <div style={{ marginTop: '5rem', marginBottom: '5rem' }}>
-            <h2 style={{ textAlign: 'center', marginBottom: '1rem' }}>How QBO Compares to Other Methods</h2>
-            <p style={{ textAlign: 'center', color: '#64748b', maxWidth: '600px', margin: '0 auto 3rem', lineHeight: '1.6' }}>
-              Why accounting professionals convert PDF bank statements directly to .QBO instead of CSV sheets.
-            </p>
-            
-            <div className="table-container" style={{ border: '1px solid #e2e8f0', borderRadius: '16px', overflow: 'hidden', boxShadow: '0 4px 6px -1px rgb(0 0 0 / 0.05)' }}>
-              <table style={{ margin: 0, width: '100%' }}>
-                <thead>
-                  <tr style={{ background: '#f8fafc' }}>
-                    <th style={{ padding: '1.25rem' }}>Feature / Benefit</th>
-                    <th style={{ padding: '1.25rem', textAlign: 'center', color: '#10b981' }}>Direct QBO Import</th>
-                    <th style={{ padding: '1.25rem', textAlign: 'center' }}>Manual CSV Mapping</th>
-                    <th style={{ padding: '1.25rem', textAlign: 'center' }}>Manual Data Entry</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td style={{ padding: '1.25rem', fontWeight: '600' }}>Import Speed</td>
-                    <td style={{ padding: '1.25rem', textAlign: 'center', color: '#10b981', fontWeight: 'bold' }}>Instant (&lt; 2s)</td>
-                    <td style={{ padding: '1.25rem', textAlign: 'center' }}>Slow (needs mapping)</td>
-                    <td style={{ padding: '1.25rem', textAlign: 'center' }}>Very Slow (hours)</td>
-                  </tr>
-                  <tr style={{ background: '#fcfdfe' }}>
-                    <td style={{ padding: '1.25rem', fontWeight: '600' }}>Reconciliation Accuracy</td>
-                    <td style={{ padding: '1.25rem', textAlign: 'center', color: '#10b981', fontWeight: 'bold' }}>100% (Strict Schema)</td>
-                    <td style={{ padding: '1.25rem', textAlign: 'center' }}>Risk of reversed signs</td>
-                    <td style={{ padding: '1.25rem', textAlign: 'center' }}>High human error risk</td>
-                  </tr>
-                  <tr>
-                    <td style={{ padding: '1.25rem', fontWeight: '600' }}>Direct Bank Feed Match</td>
-                    <td style={{ padding: '1.25rem', textAlign: 'center', color: '#10b981', fontWeight: 'bold' }}>Yes (Recognized as Bank)</td>
-                    <td style={{ padding: '1.25rem', textAlign: 'center' }}>No (Treated as Upload)</td>
-                    <td style={{ padding: '1.25rem', textAlign: 'center' }}>No</td>
-                  </tr>
-                  <tr style={{ background: '#fcfdfe' }}>
-                    <td style={{ padding: '1.25rem', fontWeight: '600' }}>Duplicate Detection</td>
-                    <td style={{ padding: '1.25rem', textAlign: 'center', color: '#10b981', fontWeight: 'bold' }}>Automatic (using FITID)</td>
-                    <td style={{ padding: '1.25rem', textAlign: 'center' }}>Manual review needed</td>
-                    <td style={{ padding: '1.25rem', textAlign: 'center' }}>None</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-          </div>
-
+        <div className="container workflow-body">
+          <h2>How to convert a bank statement PDF to QBO</h2>
+          <ol>
+            <li>Choose a PDF with selectable text. If you already have a spreadsheet, use the <Link to="/csv-to-qbo-converter">CSV to QBO converter</Link>.</li>
+            <li>Check Date, Description and Amount, or separate Debit and Credit columns. Use YYYY-MM-DD dates. Compare a deposit and a withdrawal against the PDF to catch reversed signs.</li>
+            <li>Choose QuickBooks (.qbo) and select Export. Supply the institution name, financial institution ID, routing ID and account ID. These identifiers go into the file. Keep it private.</li>
+            <li>Check that your bank and software accept this file type. Compare the date range against previous imports to avoid overlapping transactions.</li>
+          </ol>
+          <h2>What if the QBO file is rejected?</h2>
+          <p>Check the account identifiers against information from your bank. If your bank offers its own Web Connect download, try that first. For a spreadsheet review, <Link to="/qbo-to-csv-converter">open the QBO data as CSV</Link> and check the rows before retrying.</p>
         </div>
       </section>
 
@@ -296,7 +172,7 @@ export default function QboPage() {
             </div>
             <div style={{ padding: '1.5rem', background: '#f8fafc', borderRadius: '12px' }}>
               <h4 style={{ fontSize: '1.05rem', marginBottom: '0.5rem' }}>Is my QuickBooks statement data uploaded to online databases?</h4>
-              <p style={{ color: '#475569', margin: 0, fontSize: '0.95rem', lineHeight: '1.5' }}>No, all conversion and parsing execute locally inside your browser's memory using HTML5 and JavaScript. Your financial files never touch any external servers, satisfying strict client privacy requirements.</p>
+              <p style={{ color: '#475569', margin: 0, fontSize: '0.95rem', lineHeight: '1.5' }}>No, all conversion and parsing execute locally inside your browser's memory using HTML5 and JavaScript. The converter processes your file on your device.</p>
             </div>
           </div>
         </div>

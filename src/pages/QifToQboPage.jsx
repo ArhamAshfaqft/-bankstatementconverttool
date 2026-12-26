@@ -59,7 +59,7 @@ export default function QifToQboPage() {
       <SeoHead 
         title="QIF to QBO Converter - Move Quicken Files to QuickBooks"
         description="Convert legacy Quicken .QIF files into QuickBooks Web Connect .QBO files locally. Preserve payees, dates, memos, and amounts with private browser processing."
-        canonical="https://bankstatementconverttool.com/qif-to-qbo-converter"
+        canonical="https://www.bankstatementconverttool.com/qif-to-qbo-converter"
         jsonLd={[softwareSchema, faqSchema]}
       />
       

@@ -1,3 +1,5 @@
+import { downloadFile } from "../lib/exportData";
+import { sampleTransactions } from "../data/sampleTransactions";
 import React from 'react';
 import { Link } from 'react-router-dom';
 import SeoHead from '../components/SeoHead';
@@ -17,17 +19,17 @@ function ContentBlock({ block }) {
 }
 
 export default function WorkflowPage({ page }) {
-  const canonical = `https://bankstatementconverttool.com/${page.slug}`;
+  const canonical = `https://www.bankstatementconverttool.com/${page.slug}`;
   const related = workflowPages.filter(item => item.slug !== page.slug);
   return <>
-    <SeoHead title={page.metaTitle} description={page.description} canonical={canonical} image={`https://bankstatementconverttool.com${page.image}`} />
+    <SeoHead title={page.metaTitle} description={page.description} canonical={canonical} image={`https://www.bankstatementconverttool.com${page.image}`} />
     <header className="workflow-hero">
       <div className="container workflow-hero-grid">
         <div>
           <Link to="/" className="workflow-breadcrumb">Home</Link>
           <h1>{page.title}</h1>
           <p>{page.description}</p>
-          <a className="btn btn-primary" href="#workflow-tool">{page.tool === 'template' ? 'Download the CSV template' : 'Use the free tool'}</a>
+          <a className="btn btn-primary" href="#workflow-tool">{page.tool === 'template' ? 'Choose CSV or Excel' : 'Use the free tool'}</a>
         </div>
         <img src={page.image} alt={page.imageAlt} width="1600" height="900" />
       </div>
@@ -37,9 +39,12 @@ export default function WorkflowPage({ page }) {
         {page.tool === 'converter' && <ConverterTool />}
         {page.tool === 'audit' && <FraudDetectorTool />}
         {page.tool === 'template' && <div className="workflow-template-card">
-          <h2>Download the sample CSV</h2>
+          <h2>Download a bank statement template</h2>
           <p>Two fictional transactions show the expected column layout. Replace them before using the file for your own records.</p>
-          <a className="btn btn-primary" href="/assets/bank-statement-csv-template.csv" download>Download CSV template</a>
+          <div className="template-downloads">
+            <a className="btn btn-primary" href="/assets/bank-statement-csv-template.csv" download>Download CSV template</a>
+            <button className="btn btn-outline" onClick={() => downloadFile(sampleTransactions, 'bank-statement-template', 'excel')}>Download Excel template</button>
+          </div>
         </div>}
       </div>
     </section>

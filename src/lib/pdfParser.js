@@ -1,7 +1,5 @@
-import * as pdfjsLib from 'pdfjs-dist';
 import pdfWorker from 'pdfjs-dist/build/pdf.worker.mjs?url';
 
-pdfjsLib.GlobalWorkerOptions.workerSrc = pdfWorker;
 
 // ═══════════════════════════════════════════════════════════════════════════════
 // BULLETPROOF BANK STATEMENT PDF PARSER — v2.0
@@ -969,6 +967,8 @@ function validateBalances(header, transactions) {
 // MAIN EXPORT: Bulletproof Smart Extractor v2.0
 // ═══════════════════════════════════════════════════════════════════════════════
 export async function extractTableFromPdf(file) {
+  const pdfjsLib = await import('pdfjs-dist');
+  pdfjsLib.GlobalWorkerOptions.workerSrc = pdfWorker;
   const typedarray = await fileToTypedArray(file);
   const pdf = await pdfjsLib.getDocument({ data: typedarray }).promise;
   const numPages = pdf.numPages;

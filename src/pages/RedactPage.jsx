@@ -9,7 +9,7 @@ export default function RedactPage() {
       <SeoHead 
         title="Create a Local Copy of a PDF | StatementToCSV"
         description="Recreate a PDF copy locally in your browser. This does not hide visible text or guarantee removal of embedded information."
-        canonical="https://bankstatementconverttool.com/redact"
+        canonical="https://www.bankstatementconverttool.com/redact"
         noindex
       />
       

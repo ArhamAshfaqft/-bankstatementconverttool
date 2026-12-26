@@ -67,7 +67,7 @@ export default function CsvToQboPage() {
       <SeoHead 
         title="CSV to QBO Converter - Import Spreadsheets into QuickBooks"
         description="Convert CSV transaction spreadsheets into QuickBooks Web Connect (.QBO) files locally. Map columns, preview rows, and download a private bank feed file."
-        canonical="https://bankstatementconverttool.com/csv-to-qbo-converter"
+        canonical="https://www.bankstatementconverttool.com/csv-to-qbo-converter"
         jsonLd={[softwareSchema, faqSchema]}
       />
       

@@ -2726,3 +2726,20 @@ tr.row-excluded .row-action-cell {
 .workflow-related div { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: .9rem; }
 .workflow-related a { display: block; border: 1px solid #cbd5e1; padding: 1rem; border-radius: .75rem; text-decoration: none; }
 @media (max-width: 760px) { .workflow-hero-grid { grid-template-columns: 1fr; } }
+
+.sample-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  margin: .85rem auto;
+  padding: .55rem .85rem;
+  border: 1px solid #b5d6cc;
+  border-radius: .6rem;
+  background: #fff;
+  color: #095f49;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.sample-trigger:hover, .sample-trigger:focus-visible { background: #e2f6ee; }
+.template-downloads { display: flex; flex-wrap: wrap; gap: .8rem; justify-content: center; }

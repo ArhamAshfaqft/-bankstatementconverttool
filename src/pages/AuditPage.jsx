@@ -9,7 +9,7 @@ export default function AuditPage() {
       <SeoHead 
         title="Bank Statement Consistency Checker | Local PDF Audit"
         description="Check extractable transaction balance math and PDF metadata locally. Review flagged rows against the original; this tool does not verify authenticity."
-        canonical="https://bankstatementconverttool.com/audit-statement"
+        canonical="https://www.bankstatementconverttool.com/audit-statement"
       />
       
       {/* HERO SECTION */}

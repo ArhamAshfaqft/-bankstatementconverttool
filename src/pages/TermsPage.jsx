@@ -10,7 +10,7 @@ export default function TermsPage() {
       <SeoHead 
         title="Terms of Service | StatementToCSV"
         description="Review our terms of use for the Bank Statement PDF to CSV converter."
-        canonical={`https://${domain}/terms`}
+        canonical={`https://www.${domain}/terms`}
       />
       
       <div className="container" style={{ maxWidth: '800px', padding: '80px 20px' }}>

@@ -1,3 +1,4 @@
+import { sampleTransactions } from '../data/sampleTransactions';
 import React, { useState, useCallback, useRef } from 'react';
 import { UploadCloud, FileText, Download, ChevronDown, RefreshCw, Pencil, X, EyeOff, Eye, Check, Layers, Archive, GitMerge, Shield } from 'lucide-react';
 import { extractTableFromPdf } from '../lib/pdfParser';
@@ -8,7 +9,7 @@ import JSZip from 'jszip';
 const COLUMN_PRESETS = ['Date', 'Post Date', 'Description', 'Details', 'Reference', 'Check No.', 'Amount', 'Debit', 'Credit', 'Balance', 'Type', 'Category'];
 const FORMAT_EXT = { csv: '.csv', excel: '.xlsx', qbo: '.qbo', ofx: '.ofx' };
 
-export default function ConverterTool() {
+export default function ConverterTool({ defaultFormat = 'csv' }) {
   // ── Core State ──
   const [isProcessing, setIsProcessing] = useState(false);
   const [rawData, setRawData] = useState(null);
@@ -19,7 +20,7 @@ export default function ConverterTool() {
   const [error, setError] = useState(null);
   const [fileName, setFileName] = useState('');
   const [showAllRows, setShowAllRows] = useState(false);
-  const [format, setFormat] = useState('csv');
+  const [format, setFormat] = useState(defaultFormat);
   const editInputRef = useRef(null);
 
   // ── Bulk State ──
@@ -32,7 +33,7 @@ export default function ConverterTool() {
   React.useEffect(() => {
     const params = new URLSearchParams(window.location.search);
     const urlFormat = params.get('format');
-    if (urlFormat && ['csv', 'excel', 'qbo'].includes(urlFormat)) {
+    if (urlFormat && ['csv', 'excel', 'qbo', 'ofx'].includes(urlFormat)) {
       setFormat(urlFormat);
     }
   }, []);
@@ -315,6 +316,13 @@ export default function ConverterTool() {
     setError(null);
   };
 
+  const showExample = () => {
+    handleReset();
+    setFileName('sample-transactions');
+    setRawData(sampleTransactions);
+    setWorkingData(sampleTransactions.map(row => [...row]));
+  };
+
   const csvData = workingData;
   const activeRowCount = csvData ? csvData.length - 1 - excludedRows.size : 0;
   const goodFileCount = processedFiles.filter(f => f.status === 'done').length;
@@ -343,6 +351,15 @@ export default function ConverterTool() {
             <span className="file-type-tag">Text-based PDFs</span>
             <span className="file-type-tag">No size limit</span>
           </div>
+
+          {['csv', 'excel'].includes(defaultFormat) && (
+            <button type="button" className="sample-trigger" onClick={event => {
+              event.stopPropagation();
+              showExample();
+            }}>
+              <FileText size={16} aria-hidden="true" /> Try an editable example
+            </button>
+          )}
 
           {/* Bulk Mode Selector */}
             <div className="bulk-mode-selector" onClick={(e) => e.stopPropagation()}>
@@ -392,7 +409,7 @@ export default function ConverterTool() {
         </div>
       )}
 
-      {error && <div className="error-msg">{error}</div>}
+      {error && <div className="error-msg">{error} <a href="/pdf-to-csv-troubleshooting">Check your PDF layout</a></div>}
 
       {/* ── RESULTS ── */}
       {csvData && !isProcessing && (
@@ -401,7 +418,7 @@ export default function ConverterTool() {
             <div className="results-meta">
               <h3>
                 <FileText size={18} /> 
-                {fileName} — Extracted Successfully
+                {rawData === sampleTransactions ? 'Example with fictional transactions' : fileName + ' - Extracted successfully'}
               </h3>
               <p>
                 {activeRowCount} transaction{activeRowCount !== 1 ? 's' : ''} detected
@@ -434,7 +451,7 @@ export default function ConverterTool() {
               </button>
               
               <div className="export-group">
-                <select 
+                <select aria-label="Export format"
                   className="export-select"
                   value={format}
                   onChange={(e) => setFormat(e.target.value)}

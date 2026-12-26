@@ -22,7 +22,7 @@ export default function BlogIndexPage() {
       <SeoHead 
         title="Bank Statement Conversion Guides | StatementToCSV"
         description="Practical guides for converting PDF bank statements to CSV, merging monthly statements, and importing transactions into QuickBooks."
-        canonical="https://bankstatementconverttool.com/blog"
+        canonical="https://www.bankstatementconverttool.com/blog"
       />
 
       <header className="layout-standard-hero" style={{ background: 'linear-gradient(135deg, #0f172a 0%, #1e293b 100%)' }}>

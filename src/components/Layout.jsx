@@ -214,7 +214,7 @@ export default function Layout() {
 
       {/* ===== MAIN CONTENT ===== */}
       <main>
-        <Outlet />
+        <React.Suspense fallback={<p className="container" role="status">Loading page...</p>}><Outlet /></React.Suspense>
       </main>
 
       {/* ===== FOOTER Redesign ===== */}
@@ -250,7 +250,7 @@ export default function Layout() {
                 <Link to="/split">Split Tool</Link>
                 <Link to="/audit-statement">Fraud Detector</Link>
                 <Link to="/batch-bank-statement-converter">Batch Statement Converter</Link>
-                <Link to="/bank-statement-csv-template">Bank Statement CSV Template</Link>
+                <Link to="/bank-statement-csv-template">Excel and CSV Templates</Link>
               </div>
               <div className="footer-col">
                 <h6>Supported Banks</h6>

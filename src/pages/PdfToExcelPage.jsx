@@ -1,7 +1,8 @@
 import React from 'react';
 import SeoHead from '../components/SeoHead';
 import ConverterTool from '../components/ConverterTool';
-import { ShieldCheck, HelpCircle, ArrowRight, Zap, CheckCircle, FileSpreadsheet, Eye } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { Zap, CheckCircle, FileSpreadsheet } from 'lucide-react';
 import FaqSection from '../components/FaqSection';
 
 export default function PdfToExcelPage() {
@@ -25,7 +26,7 @@ export default function PdfToExcelPage() {
     },
     {
       question: "Are scanned bank statement PDFs supported?",
-      answer: "Yes. If your bank statement is a scanned image or photo, you can use our built-in Receipt OCR Scanner tool. It uses local optical character recognition to extract texts and lists them in a table format that can be downloaded as an Excel sheet."
+      answer: "Try selecting a transaction in your PDF. If the page is an image, download a text-based statement from your bank or run OCR first. Check the resulting amounts and dates against the original."
     },
     {
       question: "Is my financial ledger data safe?",
@@ -36,40 +37,18 @@ export default function PdfToExcelPage() {
   const faqSchema = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
-    "mainEntity": [
-      {
-        "@type": "Question",
-        "name": "How do I convert a bank statement PDF to Excel?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Simply drag and drop your PDF bank statement into the converter dropzone above. Once the transaction list is extracted and displayed in the preview grid, choose 'Excel (.xlsx)' from the download options dropdown and download the clean Excel spreadsheet."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Are scanned bank statement PDFs supported?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Yes. If your bank statement is a scanned image or photo, you can use our built-in Receipt OCR Scanner tool. It uses local optical character recognition to extract texts and lists them in a table format that can be downloaded as an Excel sheet."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Is my financial ledger data safe?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Yes. None of your bank statements are sent to our servers. All PDF processing, parsing, and Excel file generation are executed using client-side JavaScript inside your web browser. This offline-first approach ensures bank statement privacy."
-        }
-      }
-    ]
+    "mainEntity": faqs.map(({ question, answer }) => ({
+      "@type": "Question", name: question,
+      acceptedAnswer: { "@type": "Answer", text: answer }
+    }))
   };
 
   return (
     <>
       <SeoHead 
-        title="Convert PDF Bank Statement to Excel Online | Free & Local"
-        description="Convert your PDF bank statements directly into clean Excel (.xlsx) spreadsheets instantly. 100% browser-based with zero data uploads."
-        canonical="https://bankstatementconverttool.com/pdf-to-excel-converter"
+        title="Bank Statement PDF to Excel Converter | Free XLSX Export"
+        description="Convert a bank statement PDF to Excel for free. Preview transactions, exclude unwanted rows and download an XLSX workbook in your browser. No signup."
+        canonical="https://www.bankstatementconverttool.com/pdf-to-excel-converter"
         jsonLd={[softwareSchema, faqSchema]}
       />
 
@@ -79,37 +58,38 @@ export default function PdfToExcelPage() {
           <div style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem', background: 'rgba(255,255,255,0.1)', border: '1px solid rgba(255,255,255,0.2)', padding: '0.5rem 1rem', borderRadius: '100px', fontWeight: '600', fontSize: '0.85rem', marginBottom: '2rem', color: '#ffffff' }}>
             <FileSpreadsheet size={16} /> Native Excel (.xlsx) Export Support
           </div>
-          <h1>Convert Bank Statements to <span>Excel</span></h1>
-          <p>Extract transactions from bank statement PDFs directly into fully formatted Excel spreadsheets. Local processing ensures your financial data stays confidential.</p>
+          <h1>Convert a Bank Statement PDF to <span>Excel</span></h1>
+          <p>Choose a text-based PDF, review the transactions and download an Excel workbook. Your statement stays in your browser.</p>
         </div>
       </header>
 
       <section className="layout-tool-container">
         <div className="container">
-          <ConverterTool />
+          <ConverterTool defaultFormat="excel" />
         </div>
       </section>
 
       <div className="chase-content-container">
-        <h2 className="chase-section-title">Why Convert PDF Bank Statements to Excel?</h2>
+        <h2 className="chase-section-title">How to check your Excel export</h2>
+        <p style={{ textAlign: 'center', marginBottom: '2rem' }}>Want to see the columns first? <Link to="/bank-statement-csv-template">Download a sample Excel workbook and try a running balance formula</Link>.</p>
 
         {/* COMPARISON AND VALUE PROPOSITION */}
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '2rem', marginBottom: '5rem' }}>
           <div style={{ background: '#f8fafc', padding: '2rem', borderRadius: '16px', border: '1px solid #e2e8f0' }}>
             <h3 style={{ fontSize: '1.25rem', color: '#0e6233', marginBottom: '1rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-              <CheckCircle size={20} /> Preserves Column Formatting
+              <CheckCircle size={20} /> Check the first and last transactions
             </h3>
             <p style={{ color: '#475569', fontSize: '0.95rem', lineHeight: '1.6', margin: 0 }}>
-              CSV files strip all styling, fonts, and column widths, and Excel often corrupts leading zeros or date formats when opening them. Exporting directly to native `.xlsx` preserves number formatting, preventing text truncating or scientific notation errors on account numbers.
+              Compare the first and last transaction on each PDF page with the preview. Exclude repeated headers and opening balances from the transaction list. If dates or amounts appear in the wrong column, see the <Link to="/pdf-to-csv-troubleshooting">PDF extraction guide</Link>.
             </p>
           </div>
 
           <div style={{ background: '#f8fafc', padding: '2rem', borderRadius: '16px', border: '1px solid #e2e8f0' }}>
             <h3 style={{ fontSize: '1.25rem', color: '#0e6233', marginBottom: '1rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-              <CheckCircle size={20} /> Multi-Sheet Workbooks
+              <CheckCircle size={20} /> Check the closing balance
             </h3>
             <p style={{ color: '#475569', fontSize: '0.95rem', lineHeight: '1.6', margin: 0 }}>
-              You can merge multiple PDF statements at once for free, or download each converted file separately.
+              For a checking account starting at $1,200 with $450 in deposits and $175 in withdrawals, the closing balance should be $1,475. If your totals differ, look for missing rows or reversed signs. <Link to="/bank-statement-balance-check">Walk through a balance check</Link>.
             </p>
           </div>
         </div>
@@ -124,7 +104,7 @@ export default function PdfToExcelPage() {
       <section className="cta-section">
         <div className="container">
           <h2>Ready to Convert Your PDF Statements to Excel?</h2>
-          <p>Extract transactions from any bank statement into a clean Excel file instantly. Free, secure, and private.</p>
+          <p>Working with several months? See how to <Link to="/batch-bank-statement-converter">convert multiple bank statements together</Link>.</p>
           <div style={{ display: 'flex', justifyContent: 'center', marginTop: '2rem' }}>
             <button className="btn btn-primary" onClick={() => document.getElementById('converter').scrollIntoView({ behavior: 'smooth' })}>
               Start Excel Conversion <Zap size={16} />

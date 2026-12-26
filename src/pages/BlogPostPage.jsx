@@ -34,7 +34,7 @@ export default function BlogPostPage() {
     "description": post.description,
     "datePublished": post.publishedDate || new Date(post.date).toISOString().slice(0, 10),
     "dateModified": post.publishedDate || new Date(post.date).toISOString().slice(0, 10),
-    ...(post.featuredImage && { "image": `https://bankstatementconverttool.com${post.featuredImage}` }),
+    ...(post.featuredImage && { "image": `https://www.bankstatementconverttool.com${post.featuredImage}` }),
     "author": {
       "@type": "Person",
       "name": post.author
@@ -44,12 +44,12 @@ export default function BlogPostPage() {
       "name": "StatementToCSV",
       "logo": {
         "@type": "ImageObject",
-        "url": "https://bankstatementconverttool.com/favicon-96x96.png"
+        "url": "https://www.bankstatementconverttool.com/favicon-96x96.png"
       }
     },
     "mainEntityOfPage": {
       "@type": "WebPage",
-      "@id": `https://bankstatementconverttool.com/blog/${post.slug}`
+      "@id": `https://www.bankstatementconverttool.com/blog/${post.slug}`
     }
   };
 
@@ -123,9 +123,9 @@ export default function BlogPostPage() {
       <SeoHead 
         title={post.metaTitle || post.title}
         description={post.description}
-        canonical={`https://bankstatementconverttool.com/blog/${post.slug}`}
+        canonical={`https://www.bankstatementconverttool.com/blog/${post.slug}`}
         jsonLd={[articleSchema]}
-        image={post.featuredImage ? `https://bankstatementconverttool.com${post.featuredImage}` : undefined}
+        image={post.featuredImage ? `https://www.bankstatementconverttool.com${post.featuredImage}` : undefined}
         type="article"
       />
 

@@ -18,7 +18,7 @@ export default function HomePage() {
     },
     {
       q: "Is it safe to convert my bank statement online?",
-      a: "Absolutely. Unlike other converters that upload your file to their servers, our tool processes your PDF 100% locally inside your web browser using JavaScript. Your file is never sent anywhere. No data leaves your computer — ever."
+      a: "The converter reads your PDF and creates your download in this browser. Your statement is not uploaded to a server."
     },
     {
       q: "Which banks are supported?",
@@ -39,9 +39,9 @@ export default function HomePage() {
   ];
 
   const suiteTools = [
-    { icon: <FileSpreadsheet size={22} />, title: 'PDF to CSV Converter', desc: 'Extract bank transactions with 100% accuracy', link: '/', color: '#0d9488' },
-    { icon: <FileSpreadsheet size={22} />, title: 'PDF to Excel Converter', desc: 'Preserves number formatting and multi-sheet tabs', link: '/pdf-to-excel-converter', color: '#107c41' },
-    { icon: <BookOpen size={22} />, title: 'PDF to QuickBooks', desc: 'Native .QBO export — no mapping errors', link: '/quickbooks-qbo-converter', color: '#059669' },
+    { icon: <FileSpreadsheet size={22} />, title: 'PDF to CSV Converter', desc: 'Preview and edit extracted transactions', link: '/', color: '#0d9488' },
+    { icon: <FileSpreadsheet size={22} />, title: 'PDF to Excel Converter', desc: 'Export transactions as an Excel workbook', link: '/pdf-to-excel-converter', color: '#107c41' },
+    { icon: <BookOpen size={22} />, title: 'PDF to QuickBooks', desc: 'Review and export Web Connect files', link: '/quickbooks-qbo-converter', color: '#059669' },
     { icon: <FileText size={22} />, title: 'PDF to OFX / QFX', desc: 'Ideal for Quicken and Xero imports', link: '/ofx-converter', color: '#0284c7' },
     { icon: <Zap size={22} />, title: 'Statement Visualizer', desc: 'Interactive spending analytics dashboard', link: '/visualizer', color: '#10b981' },
     { icon: <CreditCard size={22} />, title: 'Credit Card Parser', desc: 'Handles Visa, Mastercard & Amex statements', link: '/credit-card-parser', color: '#0891b2' },
@@ -52,7 +52,7 @@ export default function HomePage() {
     { icon: <Camera size={22} />, title: 'Receipt OCR Scanner', desc: 'Extract data from photos & scanned invoices', link: '/receipt-scanner', color: '#7c3aed' },
     { icon: <Key size={22} />, title: 'PDF Password Remover', desc: 'Unlock protected bank statements locally', link: '/unlock-pdf', color: '#6366f1' },
     { icon: <ShieldCheck size={22} />, title: 'PDF Statement Protector', desc: 'Lock sensitive files before sharing or emailing', link: '/protect-pdf', color: '#4f46e5' },
-    { icon: <Shield size={22} />, title: 'Financial Anonymizer', desc: 'Black out account numbers & SSNs locally', link: '/redact', color: '#dc2626' },
+    { icon: <Shield size={22} />, title: 'Create PDF Copy', desc: 'Copy PDF pages locally without redaction', link: '/redact', color: '#dc2626' },
     { icon: <GitMerge size={22} />, title: 'Merge PDFs', desc: 'Combine multiple statements into one', link: '/merge', color: '#2563eb' },
     { icon: <Scissors size={22} />, title: 'Split PDF', desc: 'Extract specific pages from large files', link: '/split', color: '#d97706' },
     { icon: <ShieldAlert size={22} />, title: 'Forgery & Fraud Detector', desc: 'Audit statements for tampering & math errors', link: '/audit-statement', color: '#020617' },
@@ -61,15 +61,15 @@ export default function HomePage() {
   return (
     <>
       <SeoHead 
-        title="Bank Statement to CSV Converter - Free, Private PDF Parser"
-        description="Convert bank statement PDFs to CSV, Excel, and QuickBooks formats in your browser. Free local parser for accountants, bookkeepers, and business owners."
-        canonical="https://bankstatementconverttool.com/"
+        title="Free Bank Statement Converter | PDF to CSV, Excel and QBO"
+        description="Convert a bank statement PDF to CSV, Excel or QuickBooks for free. Review transactions before downloading. Files stay in your browser. No signup required."
+        canonical="https://www.bankstatementconverttool.com/"
         jsonLd={[
           {
             "@context": "https://schema.org",
             "@type": "WebApplication",
             "name": "Bank Statement PDF to CSV Converter",
-            "url": "https://bankstatementconverttool.com/",
+            "url": "https://www.bankstatementconverttool.com/",
             "applicationCategory": "BusinessApplication",
             "operatingSystem": "All",
             "description": "A privacy-first accounting automation suite to convert bank statement PDFs into CSV, Excel, and QuickBooks formats without uploading to servers.",
@@ -95,7 +95,7 @@ export default function HomePage() {
                 "name": "Is it safe to convert my bank statement online?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "Absolutely. Unlike other converters that upload your file to their servers, our tool processes your PDF 100% locally inside your web browser using JavaScript. Your file is never sent anywhere. No data leaves your computer — ever."
+                  "text": "The converter reads your PDF and creates your download in this browser. Your statement is not uploaded to a server."
                 }
               },
               {
@@ -141,12 +141,11 @@ export default function HomePage() {
           
           <div className="hero-content-stacked">
             <h1>
-              Stop Manually Copying <span>Bank Statements</span>
+              Free <span>Bank Statement Converter</span>
             </h1>
             
             <p className="hero-subtitle">
-              Extract transactions from any bank statement PDF in seconds — not hours.
-              Built for accounting professionals who process multiple statements daily.
+              Convert bank statement PDFs to CSV, <Link to="/pdf-to-excel-converter">Excel</Link> or <Link to="/quickbooks-qbo-converter">QuickBooks</Link>. Review the extracted rows before you download.
             </p>
 
             {/* Pain-point pills */}
@@ -155,7 +154,7 @@ export default function HomePage() {
                 <CheckCircle size={15} /> CSV, Excel & QuickBooks
               </span>
               <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.35rem', fontSize: '0.85rem', color: '#10b981', fontWeight: '600' }}>
-                <CheckCircle size={15} /> Works with 1,000+ banks
+                <CheckCircle size={15} /> Text-based PDFs
               </span>
               <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.35rem', fontSize: '0.85rem', color: '#10b981', fontWeight: '600' }}>
                 <CheckCircle size={15} /> No signup required
@@ -163,7 +162,7 @@ export default function HomePage() {
             </div>
           </div>
 
-          <div className="hero-converter-fullwidth" id="converter">
+          <div className="hero-converter-fullwidth">
             <ConverterTool />
           </div>
 
@@ -183,7 +182,7 @@ export default function HomePage() {
       {/* ===== SOCIAL PROOF BAR ===== */}
       <div className="trust-bar-full">
         <div className="container trust-bar">
-          <div className="trust-item"><Clock size={16} /> Saves 10+ hours/month</div>
+          <div className="trust-item"><Clock size={16} /> Batch conversion</div>
           <div className="trust-item"><ShieldCheck size={16} /> Zero data uploaded — ever</div>
           <div className="trust-item"><Zap size={16} /> Instant extraction</div>
           <div className="trust-item"><Users size={16} /> Built for accountants</div>
@@ -213,8 +212,8 @@ export default function HomePage() {
             </div>
             <div className="feature-card">
               <div className="feature-icon emerald"><ShieldCheck size={20} /></div>
-              <h3>Works After Loading</h3>
-              <p>Once the page is loaded, parsing and export logic runs locally. Your statement content is not sent to a remote parser.</p>
+              <h3>Local PDF Processing</h3>
+              <p>The browser loads the parser when you select a PDF. Your statement content is not sent to a remote parser.</p>
             </div>
             <div className="feature-card">
               <div className="feature-icon blue"><Eye size={20} /></div>
@@ -269,41 +268,32 @@ export default function HomePage() {
       </section>
 
 
-      {/* ===== PAIN → SOLUTION SECTION ===== */}
       <section className="section" id="why">
         <div className="container">
           <div className="section-header">
-            <span className="section-label">The Problem</span>
-            <h2>Accountants Waste 10+ Hours Every Month on Manual Data Entry</h2>
-            <p>Copying transactions from PDF bank statements into spreadsheets is tedious, error-prone, and completely unnecessary.</p>
+            <h2>Which bank statement format should you choose?</h2>
           </div>
-
           <div className="steps-grid">
             <div className="step-card">
-              <div className="step-number" style={{ background: '#fef2f2', color: '#dc2626' }}>✕</div>
-              <h3>The Old Way</h3>
-              <p>Open PDF. Squint at columns. Copy-paste each transaction. Fix formatting errors. Repeat for every client, every month.</p>
-            </div>
-            <div className="step-card" style={{ borderColor: '#10b981' }}>
-              <div className="step-number" style={{ background: '#ecfdf5', color: '#059669' }}>✓</div>
-              <h3>With StatementToCSV</h3>
-              <p>Drop your PDF. Get a clean, verified table in seconds. Download as CSV, Excel, or native QuickBooks — done.</p>
+              <h3>CSV for importing rows</h3>
+              <p>Choose CSV if your app asks for plain transaction rows. Check whether it expects a signed amount or separate debit and credit columns. <Link to="/bank-statement-csv-template">See an example CSV</Link>.</p>
             </div>
             <div className="step-card">
-              <div className="step-number">🔒</div>
-              <h3>100% Private</h3>
-              <p>Unlike every competitor, your sensitive financial data never touches a server. Processing happens entirely in your browser's memory.</p>
+              <h3>Excel for checking totals</h3>
+              <p>Choose <Link to="/pdf-to-excel-converter">Excel (.xlsx)</Link> to filter by description or add up deposits. Compare your totals with the PDF before using the figures.</p>
+            </div>
+            <div className="step-card">
+              <h3>QBO for Web Connect</h3>
+              <p>Choose <Link to="/quickbooks-qbo-converter">QBO for QuickBooks</Link> if your bank and software support Web Connect. Gather your institution and account identifiers first.</p>
             </div>
           </div>
         </div>
       </section>
 
-
-      {/* ===== THE COMPLETE SUITE ===== */}
       <section className="section section-alt" id="suite">
         <div className="container">
           <div className="section-header">
-            <span className="section-label">12 Tools, Zero Uploads</span>
+            <span className="section-label">Free browser tools</span>
             <h2>The Complete Financial Document Suite</h2>
             <p>Everything an accountant needs to process, convert, and protect financial documents — all running locally in your browser.</p>
           </div>
@@ -357,7 +347,7 @@ export default function HomePage() {
         <div className="container">
           <div className="section-header">
             <span className="section-label">Simple Process</span>
-            <h2>Three Steps. Five Seconds. Done.</h2>
+            <h2>How to convert a bank statement PDF to CSV</h2>
             <p>Our intelligent parsing engine handles the heavy lifting directly in your browser.</p>
           </div>
 
@@ -365,7 +355,7 @@ export default function HomePage() {
             <div className="step-card">
               <div className="step-number">01</div>
               <h3>Drop Your Statement</h3>
-              <p>Drag your bank statement PDF into the converter. We support all major US and international banks.</p>
+              <p>Drag your bank statement PDF into the converter. Choose a PDF with selectable text.</p>
             </div>
             <div className="step-card">
               <div className="step-number">02</div>
@@ -387,7 +377,7 @@ export default function HomePage() {
         <div className="container">
           <div className="section-header">
             <span className="section-label">Why Professionals Choose Us</span>
-            <h2>Enterprise-Grade Privacy. Zero Compromise.</h2>
+            <h2>Review and edit transactions on your device</h2>
             <p>Built for firms that handle sensitive client financials daily.</p>
           </div>
 
@@ -395,16 +385,16 @@ export default function HomePage() {
             <div className="feature-card">
               <div className="feature-icon teal"><Lock size={20} /></div>
               <h3>Zero-Upload Architecture</h3>
-              <p>Unlike competitors, your files are never sent to a server. Processing happens 100% on your local machine — provably.</p>
+              <p>The converter reads your statement in your browser. You decide where to save the exported file.</p>
             </div>
             <div className="feature-card">
               <div className="feature-icon amber"><Zap size={20} /></div>
-              <h3>Sub-Second Extraction</h3>
-              <p>No queues, no waiting for cloud processing. Your results appear instantly because we use your browser's own computing power.</p>
+              <h3>Batch Processing</h3>
+              <p>Choose several PDFs and <Link to="/batch-bank-statement-converter">merge the rows or export separate files</Link>. Large statements may take longer.</p>
             </div>
             <div className="feature-card">
               <div className="feature-icon blue"><Globe size={20} /></div>
-              <h3>1,000+ Banks Supported</h3>
+              <h3>Multiple Bank Layouts</h3>
               <p>Designed for many text-based statement layouts. Always review the extracted rows before exporting.</p>
             </div>
             <div className="feature-card">
@@ -471,7 +461,9 @@ export default function HomePage() {
             <Link to="/capital-one" className="bank-name">Capital One</Link>
             <span className="bank-name">HSBC</span>
             <span className="bank-name">Barclays</span>
-            <span className="bank-name">TD Bank</span>
+            <Link to="/td-bank" className="bank-name">TD Bank</Link>
+            <Link to="/pnc" className="bank-name">PNC</Link>
+            <Link to="/american-express" className="bank-name">American Express</Link>
           </div>
         </div>
       </section>
