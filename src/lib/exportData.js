@@ -1,7 +1,7 @@
 import Papa from 'papaparse';
 import JSZip from 'jszip';
 
-const csvFormulaPattern = /^[=+@\t\r]|^-(?![$€£₹]?\d)/;
+const csvFormulaPattern = /^[\t\r\n]|^\s*[=+@]|^\s*-(?!\d+(?:\.\d+)?$)/;
 
 /**
  * Generate a Blob for a given dataset without triggering download.
@@ -33,17 +33,11 @@ export async function downloadFile(csvData, exportName, format, ofxOptions) {
 
   const sanitizedName = exportName ? exportName.replace(/\.pdf$/i, '') : 'bank_statement';
 
-  if (format === 'csv') {
-    const csv = Papa.unparse(csvData, { escapeFormulae: csvFormulaPattern });
-    const csvContent = 'data:text/csv;charset=utf-8,' + encodeURIComponent(csv);
-    triggerDownload(csvContent, `${sanitizedName}.csv`);
-  } 
-  
-  else if (format === 'excel') {
-    const data = await makeExcelBlob(csvData);
-    const excelUrl = URL.createObjectURL(data);
-    triggerDownload(excelUrl, `${sanitizedName}.xlsx`);
-    setTimeout(() => URL.revokeObjectURL(excelUrl), 60_000);
+  if (format === 'csv' || format === 'excel') {
+    const data = await generateFileBlob(csvData, format);
+    const url = URL.createObjectURL(data);
+    triggerDownload(url, sanitizedName + (format === 'csv' ? '.csv' : '.xlsx'));
+    setTimeout(() => URL.revokeObjectURL(url), 60_000);
   }
 
   else if (format === 'qbo' || format === 'ofx') {

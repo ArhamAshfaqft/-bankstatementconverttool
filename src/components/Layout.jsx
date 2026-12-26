@@ -1,3 +1,4 @@
+import {financeTools} from '../data/financeTools';
 import React, { useState } from 'react';
 import { Outlet, Link, useLocation } from 'react-router-dom';
 import { 
@@ -170,7 +171,8 @@ export default function Layout() {
               <div className="mega-menu" style={{ minWidth: '600px' }} onClick={(e) => e.stopPropagation()}>
                 <div className="mega-menu-inner" style={{ gap: '2rem' }}>
                   <div className="mega-col" style={{ flex: '1' }}>
-                    <h5 className="mega-col-title">Use Cases</h5>
+                    <h5 className="mega-col-title">Free tools</h5>
+                    {financeTools.map(t=><Link key={t.id} className="mega-item" to={'/'+t.slug} onClick={closeMega}><span className="mega-item-title">{t.name}</span></Link>)}
                     <Link to="/merge" className="mega-item" onClick={closeMega}>
                       <div className="mega-item-icon role"><Users size={16} /></div>
                       <div>
@@ -267,6 +269,7 @@ export default function Layout() {
                 <h6>Company</h6>
                 <Link to="/blog">Blog & Guides</Link>
                 <Link to="/pdf-to-csv-troubleshooting">PDF to CSV Troubleshooting</Link>
+                {financeTools.map(t=><Link key={t.id} to={'/'+t.slug}>{t.name}</Link>)}
                 <Link to="/bank-statement-balance-check">Balance Check Guide</Link>
                 <Link to="/privacy">Privacy Policy</Link>
                 <Link to="/terms">Terms of Service</Link>

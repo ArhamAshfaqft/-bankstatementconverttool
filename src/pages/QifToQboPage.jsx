@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import React from 'react';
 import { Table, CheckCircle, Lock, ShieldCheck } from 'lucide-react';
 import QifToQboTool from '../components/QifToQboTool';
@@ -85,7 +86,7 @@ export default function QifToQboPage() {
           <div className="section-header" style={{ textAlign: 'center', marginBottom: '4rem', maxWidth: '700px', margin: '0 auto' }}>
             <span className="section-label">Bridge Legacy Quicken Formats</span>
             <h2>Why Convert QIF to QBO?</h2>
-            <p>QuickBooks does not natively accept `.qif` statement files. Converting your legacy Quicken logs to `.qbo` is the fastest way to migrate histories.</p>
+            <p>Use QBO for a compatible Web Connect import. To open a Quicken export in a spreadsheet, <Link to="/qif-to-csv-converter">convert QIF to CSV or Excel</Link>.</p>
           </div>
 
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '2rem', maxWidth: '1000px', margin: '0 auto' }}>

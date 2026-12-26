@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import React from 'react';
 import { Table, CheckCircle, Lock, ShieldCheck } from 'lucide-react';
 import CsvToQboTool from '../components/CsvToQboTool';
@@ -93,7 +94,7 @@ export default function CsvToQboPage() {
           <div className="section-header" style={{ textAlign: 'center', marginBottom: '4rem', maxWidth: '700px', margin: '0 auto' }}>
             <span className="section-label">Automate Transaction Mapping</span>
             <h2>Why Convert CSV to QBO?</h2>
-            <p>Direct CSV imports in QuickBooks often fail because columns are misaligned or date formats mismatch. QBO files import cleanly with zero manual intervention.</p>
+            <p>For a bank file in Web Connect format, use the QBO converter above. For a spreadsheet import, <Link to="/quickbooks-csv-formatter">format your CSV for QuickBooks Online</Link>.</p>
           </div>
 
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '2rem', maxWidth: '1000px', margin: '0 auto' }}>

@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import React from 'react';
 import { Zap, ShieldCheck, Lock, TrendingUp, ArrowRight } from 'lucide-react';
 import VisualizerTool from '../components/VisualizerTool';
@@ -48,7 +49,7 @@ export default function VisualizerPage() {
           <div className="section-header">
             <span className="section-label">High-Level Insights</span>
             <h2>Make Sense of the Numbers</h2>
-            <p>Don't just look at a list of transactions. Understand exactly where your money is going.</p>
+            <p>Explore your spending below. To define custom rules and export labels, use the <Link to="/bank-transaction-categorizer">bank transaction categorizer</Link>.</p>
           </div>
 
           <div className="features-grid">

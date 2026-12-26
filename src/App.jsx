@@ -1,3 +1,4 @@
+import {financeTools} from './data/financeTools';
 import React from 'react';
 import { Routes, Route, Navigate } from 'react-router-dom';
 import Layout from './components/Layout';
@@ -8,6 +9,7 @@ import OfxPage from './pages/OfxPage';
 import NotFoundPage from './pages/NotFoundPage';
 import { workflowPages } from './data/workflowPages';
 
+const FinanceToolPage = React.lazy(() => import('./pages/FinanceToolPage'));
 const ChasePage = React.lazy(() => import('./pages/ChasePage'));
 const BofAPage = React.lazy(() => import('./pages/BofAPage'));
 const WellsFargoPage = React.lazy(() => import('./pages/WellsFargoPage'));
@@ -40,6 +42,7 @@ export default function App() {
   return (
     <Routes>
       <Route path="/" element={<Layout />}>
+        {financeTools.map(tool => <Route key={tool.id} path={tool.slug} element={<FinanceToolPage key={tool.id} tool={tool} />} />)}
         <Route index element={<HomePage />} />
         <Route path="chase" element={<ChasePage />} />
         <Route path="bank-of-america" element={<BofAPage />} />

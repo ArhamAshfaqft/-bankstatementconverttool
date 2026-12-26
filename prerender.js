@@ -1,3 +1,4 @@
+import {financeTools} from './src/data/financeTools.js';
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
@@ -62,7 +63,7 @@ async function run() {
 
 
   const routes = [
-    '', ...Object.values(pageRoutes),
+    '', ...Object.values(pageRoutes), ...financeTools.map(t=>t.slug),
     ...blogPosts.map(post => 'blog/' + post.slug),
     ...workflowPages.map(page => page.slug)
   ];

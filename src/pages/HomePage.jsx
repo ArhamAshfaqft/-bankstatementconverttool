@@ -1,3 +1,4 @@
+import {financeTools} from '../data/financeTools';
 import React, { useState } from 'react';
 import { ShieldCheck, Lock, Zap, Globe, FileText, MonitorSmartphone, Eye, ChevronDown, ArrowRight, FileSpreadsheet, BookOpen, CreditCard, Camera, Shield, Scissors, GitMerge, CheckCircle, Clock, Users, Key, ShieldAlert } from 'lucide-react';
 import { Link } from 'react-router-dom';
@@ -43,6 +44,7 @@ export default function HomePage() {
     { icon: <FileSpreadsheet size={22} />, title: 'PDF to Excel Converter', desc: 'Export transactions as an Excel workbook', link: '/pdf-to-excel-converter', color: '#107c41' },
     { icon: <BookOpen size={22} />, title: 'PDF to QuickBooks', desc: 'Review and export Web Connect files', link: '/quickbooks-qbo-converter', color: '#059669' },
     { icon: <FileText size={22} />, title: 'PDF to OFX / QFX', desc: 'Ideal for Quicken and Xero imports', link: '/ofx-converter', color: '#0284c7' },
+    ...financeTools.map(tool => ({icon: <FileSpreadsheet size={22}/>, title:tool.name, desc:tool.teaser, link:'/'+tool.slug, color:'#08786e'})),
     { icon: <Zap size={22} />, title: 'Statement Visualizer', desc: 'Interactive spending analytics dashboard', link: '/visualizer', color: '#10b981' },
     { icon: <CreditCard size={22} />, title: 'Credit Card Parser', desc: 'Handles Visa, Mastercard & Amex statements', link: '/credit-card-parser', color: '#0891b2' },
     { icon: <FileSpreadsheet size={22} />, title: 'QuickBooks (.QBO) to CSV', desc: 'Translate .qbo statements back to spreadsheet rows', link: '/qbo-to-csv-converter', color: '#0d9488' },
